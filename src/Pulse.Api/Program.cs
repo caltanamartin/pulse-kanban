@@ -6,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<PulseDbContext>("database");
+builder.Services.AddSignalR();
 
 var app = builder.Build();
 
