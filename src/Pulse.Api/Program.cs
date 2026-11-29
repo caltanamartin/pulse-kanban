@@ -10,6 +10,11 @@ builder.Services.AddSignalR();
 
 var app = builder.Build();
 
+if (app.Configuration.GetValue("Database:MigrateOnStartup", true))
+{
+    await app.Services.MigrateDatabaseAsync(app.Lifetime.ApplicationStopping);
+}
+
 app.MapHealthEndpoints();
 
 app.Run();
