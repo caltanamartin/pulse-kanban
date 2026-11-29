@@ -1,1 +1,29 @@
+@let session = state();
+
+@if (session.kind === 'signed-in') {
+  <app-top-bar />
+} @else if (session.kind === 'loading') {
+  <section class="notice">
+    <mat-spinner
+      diameter="32"
+      aria-label="Despertando el servidor…"
+      i18n-aria-label="@@session.waking"
+    />
+    <p i18n="@@session.waking">Despertando el servidor…</p>
+  </section>
+} @else if (session.kind === 'unreachable') {
+  <section class="notice">
+    <mat-card>
+      <mat-card-content>
+        <p role="alert" i18n="@@session.unreachable">No pudimos conectar con el servidor.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button matButton="outlined" type="button" (click)="retry()" i18n="@@session.retry">
+          Reintentar
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </section>
+}
+
 <router-outlet />

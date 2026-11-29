@@ -1,0 +1,19 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title i18n="@@login.title">Pulse</mat-card-title>
+    <mat-card-subtitle i18n="@@login.subtitle"
+      >El tablero que se mueve con tu repo.</mat-card-subtitle
+    >
+  </mat-card-header>
+  @if (failed()) {
+    <mat-card-content>
+      <p role="alert" i18n="@@login.error">
+        No se pudo completar el ingreso con GitHub. Probá de nuevo.
+      </p>
+    </mat-card-content>
+  }
+  <mat-card-actions>
+    <!-- A plain link: signing in leaves the app for GitHub and comes back. -->
+    <a matButton="filled" href="/api/auth/login" i18n="@@login.button">Entrar con GitHub</a>
+  </mat-card-actions>
+</mat-card>

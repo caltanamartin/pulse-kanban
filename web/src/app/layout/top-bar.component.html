@@ -1,0 +1,9 @@
+@if (user(); as user) {
+  <mat-toolbar>
+    <img [src]="user.avatarUrl" [alt]="user.login" width="32" height="32" />
+    <span>{{ user.login }}</span>
+    <button matButton="outlined" type="button" (click)="logout()" i18n="@@topbar.logout">
+      Salir
+    </button>
+  </mat-toolbar>
+}
