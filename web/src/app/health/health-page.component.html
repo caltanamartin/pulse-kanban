@@ -2,48 +2,58 @@
 
 <mat-card>
   <mat-card-header>
-    <mat-card-title>Estado de Pulse</mat-card-title>
+    <mat-card-title i18n="@@status.title">Estado de Pulse</mat-card-title>
   </mat-card-header>
   <mat-card-content>
     <section data-testid="backend">
-      <h3>Backend</h3>
+      <h3 i18n="@@status.backend">Backend</h3>
       <p>
         @if (state?.kind === 'waking') {
-          Despertando… (intento {{ state.attempt }} de {{ maxAttempts }})
+          <ng-container i18n="@@status.waking"
+            >Despertando… (intento {{ state.attempt }} de {{ maxAttempts }})</ng-container
+          >
         } @else if (state?.kind === 'up') {
-          OK
+          <ng-container i18n="@@status.ok">OK</ng-container>
         } @else if (state?.kind === 'down') {
-          Caído
+          <ng-container i18n="@@status.down">Caído</ng-container>
         }
       </p>
       @if (state?.kind === 'waking') {
-        <mat-spinner diameter="24" aria-label="Despertando el backend" />
+        <mat-spinner
+          diameter="24"
+          aria-label="Despertando el backend"
+          i18n-aria-label="@@status.wakingSpinner"
+        />
       }
       @if (state?.kind === 'down') {
-        <button matButton="outlined" type="button" (click)="retry()">Reintentar</button>
+        <button matButton="outlined" type="button" (click)="retry()" i18n="@@status.retry">
+          Reintentar
+        </button>
       }
     </section>
 
     <section data-testid="database">
-      <h3>Base</h3>
+      <h3 i18n="@@status.database">Base</h3>
       <p>
-        @if (state?.kind === 'up') {
-          {{ state.health.checks.database === 'Healthy' ? 'OK' : 'Error' }}
-        } @else {
+        @if (state?.kind !== 'up') {
           —
+        } @else if (state.health.checks.database === 'Healthy') {
+          <ng-container i18n="@@status.ok">OK</ng-container>
+        } @else {
+          <ng-container i18n="@@status.error">Error</ng-container>
         }
       </p>
     </section>
 
     <section data-testid="signalr">
-      <h3>SignalR</h3>
+      <h3 i18n="@@status.signalr">SignalR</h3>
       <p>
         @if (state?.kind !== 'up') {
           —
         } @else if (transport() === undefined) {
-          Probando…
+          <ng-container i18n="@@status.probing">Probando…</ng-container>
         } @else if (transport() === 'none') {
-          Sin conexión
+          <ng-container i18n="@@status.noConnection">Sin conexión</ng-container>
         } @else {
           {{ transport() }}
         }

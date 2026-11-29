@@ -44,8 +44,12 @@ describe('HealthPageComponent', () => {
 
   const element = (selector: string) =>
     (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(selector);
+  // Joins the section's blocks, so the result does not depend on whitespace between template nodes.
   const row = (name: 'backend' | 'database' | 'signalr') =>
-    element(`[data-testid="${name}"]`)!.textContent!.replace(/\s+/g, ' ').trim();
+    Array.from(element(`[data-testid="${name}"]`)!.children)
+      .map((child) => child.textContent!.replace(/\s+/g, ' ').trim())
+      .filter(Boolean)
+      .join(' ');
 
   it('shows waking message with attempt number', async () => {
     await emit({ kind: 'waking', attempt: 3 });
