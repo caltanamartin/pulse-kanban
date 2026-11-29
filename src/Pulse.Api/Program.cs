@@ -1,6 +1,16 @@
+using Pulse.Api.Health;
+using Pulse.Infrastructure;
+using Pulse.Infrastructure.Persistence;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddHealthChecks().AddDbContextCheck<PulseDbContext>("database");
+
 var app = builder.Build();
 
-app.MapGet("/", () => "Hello World!");
+app.MapHealthEndpoints();
 
 app.Run();
+
+public partial class Program;

@@ -7,6 +7,7 @@
     <Project Path="src/Pulse.Infrastructure/Pulse.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Pulse.Api.IntegrationTests/Pulse.Api.IntegrationTests.csproj" />
     <Project Path="tests/Pulse.ArchitectureTests/Pulse.ArchitectureTests.csproj" />
     <Project Path="tests/Pulse.Domain.Tests/Pulse.Domain.Tests.csproj" />
   </Folder>
