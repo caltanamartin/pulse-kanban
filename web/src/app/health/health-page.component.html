@@ -1,0 +1,53 @@
+@let state = backend();
+
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Estado de Pulse</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <section data-testid="backend">
+      <h3>Backend</h3>
+      <p>
+        @if (state?.kind === 'waking') {
+          Despertando… (intento {{ state.attempt }} de {{ maxAttempts }})
+        } @else if (state?.kind === 'up') {
+          OK
+        } @else if (state?.kind === 'down') {
+          Caído
+        }
+      </p>
+      @if (state?.kind === 'waking') {
+        <mat-spinner diameter="24" aria-label="Despertando el backend" />
+      }
+      @if (state?.kind === 'down') {
+        <button matButton="outlined" type="button" (click)="retry()">Reintentar</button>
+      }
+    </section>
+
+    <section data-testid="database">
+      <h3>Base</h3>
+      <p>
+        @if (state?.kind === 'up') {
+          {{ state.health.checks.database === 'Healthy' ? 'OK' : 'Error' }}
+        } @else {
+          —
+        }
+      </p>
+    </section>
+
+    <section data-testid="signalr">
+      <h3>SignalR</h3>
+      <p>
+        @if (state?.kind !== 'up') {
+          —
+        } @else if (transport() === undefined) {
+          Probando…
+        } @else if (transport() === 'none') {
+          Sin conexión
+        } @else {
+          {{ transport() }}
+        }
+      </p>
+    </section>
+  </mat-card-content>
+</mat-card>
