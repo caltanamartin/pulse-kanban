@@ -10,7 +10,7 @@ export type BackendState =
   { kind: 'waking'; attempt: number } | { kind: 'up'; health: HealthResponse } | { kind: 'down' };
 
 export const MAX_ATTEMPTS = 12;
-const RETRY_DELAY_MS = 5000;
+export const RETRY_DELAY_MS = 5000;
 /** A request that hangs counts as a failed attempt instead of blocking the retries. */
 export const REQUEST_TIMEOUT_MS = 10_000;
 

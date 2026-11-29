@@ -27,8 +27,7 @@ public class HealthEndpointTests(PostgresApiFactory factory) : IClassFixture<Pos
     [Fact]
     public async Task Liveness_returns_200_without_checking_postgres()
     {
-        await using var unreachable = new WebApplicationFactory<Program>().WithWebHostBuilder(
-            builder => builder.UseSetting("ConnectionStrings:Pulse", UnreachableDatabase));
+        await using var unreachable = CreateUnreachableApp();
         using var client = unreachable.CreateClient();
 
         var response = await client.GetAsync("/health/live", TestContext.Current.CancellationToken);
@@ -44,8 +43,7 @@ public class HealthEndpointTests(PostgresApiFactory factory) : IClassFixture<Pos
     [Fact]
     public async Task Health_returns_503_and_unhealthy_database_when_postgres_is_unreachable()
     {
-        await using var unreachable = new WebApplicationFactory<Program>().WithWebHostBuilder(
-            builder => builder.UseSetting("ConnectionStrings:Pulse", UnreachableDatabase));
+        await using var unreachable = CreateUnreachableApp();
         using var client = unreachable.CreateClient();
 
         var response = await client.GetAsync("/health", TestContext.Current.CancellationToken);
@@ -56,6 +54,14 @@ public class HealthEndpointTests(PostgresApiFactory factory) : IClassFixture<Pos
         AssertHealth(body, "Unhealthy");
         body.Should().NotContain("Exception").And.NotContain("Npgsql");
     }
+
+    private static WebApplicationFactory<Program> CreateUnreachableApp() =>
+        new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+        {
+            builder.UseSetting("ConnectionStrings:Pulse", UnreachableDatabase);
+            builder.UseSetting("Database:MigrateOnStartup", "false");
+            builder.UseTestGitHubApp();
+        });
 
     private static void AssertJson(HttpResponseMessage response)
     {

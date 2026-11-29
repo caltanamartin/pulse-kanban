@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="es" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="session.waking" datatype="html">
+        <source>Despertando el servidor…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="session.unreachable" datatype="html">
+        <source>No pudimos conectar con el servidor.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">18,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="session.retry" datatype="html">
+        <source> Reintentar </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">22,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="login.title" datatype="html">
+        <source>Pulse</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/login-page.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="login.subtitle" datatype="html">
+        <source>El tablero que se mueve con tu repo.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/login-page.component.html</context>
+          <context context-type="linenumber">5,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="login.error" datatype="html">
+        <source> No se pudo completar el ingreso con GitHub. Probá de nuevo. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/login-page.component.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="login.button" datatype="html">
+        <source>Entrar con GitHub</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/login-page.component.html</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="status.title" datatype="html">
+        <source>Estado de Pulse</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="status.backend" datatype="html">
+        <source>Backend</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">9,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="status.waking" datatype="html">
+        <source>Despertando… (intento <x id="INTERPOLATION" equiv-text="{{ state.attempt }}"/> de <x id="INTERPOLATION_1" equiv-text="{{ maxAttempts }}"/>)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="status.ok" datatype="html">
+        <source>OK</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">41,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="status.down" datatype="html">
+        <source>Caído</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">18,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="status.wakingSpinner" datatype="html">
+        <source>Despertando el backend</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">24,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="status.retry" datatype="html">
+        <source> Reintentar </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="status.database" datatype="html">
+        <source>Base</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">36,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="status.error" datatype="html">
+        <source>Error</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">43,45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="status.signalr" datatype="html">
+        <source>SignalR</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">49,51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="status.probing" datatype="html">
+        <source>Probando…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">54,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="status.noConnection" datatype="html">
+        <source>Sin conexión</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/health/health-page.component.html</context>
+          <context context-type="linenumber">56,58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.empty" datatype="html">
+        <source>Todavía no tenés tableros</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home-page.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="topbar.logout" datatype="html">
+        <source> Salir </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/top-bar.component.html</context>
+          <context context-type="linenumber">6,8</context>
+        </context-group>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
