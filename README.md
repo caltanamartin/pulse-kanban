@@ -48,7 +48,7 @@ Requirements: .NET SDK 10.0.400 or newer 10.0.x, Node.js 24.15 or newer 24.x, an
    dotnet user-secrets set "GitHub:ClientSecret" "<client secret>" --project src/Pulse.Api
    ```
 
-   The API answers every request with an error while these two are missing.
+   The API refuses to start while these two are missing.
 
 4. Run the API on <http://localhost:5080>. It applies the database migrations on startup:
 
@@ -67,6 +67,8 @@ Requirements: .NET SDK 10.0.400 or newer 10.0.x, Node.js 24.15 or newer 24.x, an
 If port 5432 is already taken, set the `PULSE_DB_PORT` environment variable before `docker compose up -d` and use the same port in the connection string.
 
 Sign-in works through the web app's address: the API builds its redirects from `App:PublicBaseUrl`, which the local launch profile sets to `http://localhost:4200`.
+
+The API refuses to start without `GitHub:ClientId` and `GitHub:ClientSecret`. Outside Development it also needs `App:PublicBaseUrl` (for the demo, `https://pulse-kanban.vercel.app`). On a host, set them as the environment variables `GitHub__ClientId`, `GitHub__ClientSecret` and `App__PublicBaseUrl`.
 
 ## Tests
 

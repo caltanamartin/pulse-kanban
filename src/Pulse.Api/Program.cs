@@ -6,6 +6,8 @@ using Pulse.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
+RequiredSettings.EnsurePresent(builder.Configuration, builder.Environment.IsDevelopment());
+
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
 builder.Services.AddPulseAuthentication(builder.Configuration);

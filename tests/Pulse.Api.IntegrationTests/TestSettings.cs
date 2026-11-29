@@ -4,7 +4,7 @@ namespace Pulse.Api.IntegrationTests;
 
 internal static class TestSettings
 {
-    /// <summary>The GitHub handler validates its credentials on every request, so every test host needs them.</summary>
+    /// <summary>The API refuses to start without these, so every test host needs them.</summary>
     public static IWebHostBuilder UseTestGitHubApp(this IWebHostBuilder builder) =>
         builder
             .UseSetting("GitHub:ClientId", "test")
