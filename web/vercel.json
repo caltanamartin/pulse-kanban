@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "dist/web/browser",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://pulse-kanban.onrender.com/api/:path*" },
+    { "source": "/hubs/:path*", "destination": "https://pulse-kanban.onrender.com/hubs/:path*" },
+    { "source": "/health", "destination": "https://pulse-kanban.onrender.com/health" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
