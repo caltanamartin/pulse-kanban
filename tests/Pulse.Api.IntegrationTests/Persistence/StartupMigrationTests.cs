@@ -43,5 +43,5 @@ public class StartupMigrationTests
 
     private static WebApplicationFactory<Program> CreateApp(string connectionString) =>
         new WebApplicationFactory<Program>().WithWebHostBuilder(
-            builder => builder.UseSetting("ConnectionStrings:Pulse", connectionString));
+            builder => builder.UseSetting("ConnectionStrings:Pulse", connectionString).UseTestGitHubApp());
 }

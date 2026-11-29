@@ -60,6 +60,7 @@ public class HealthEndpointTests(PostgresApiFactory factory) : IClassFixture<Pos
         {
             builder.UseSetting("ConnectionStrings:Pulse", UnreachableDatabase);
             builder.UseSetting("Database:MigrateOnStartup", "false");
+            builder.UseTestGitHubApp();
         });
 
     private static void AssertJson(HttpResponseMessage response)
