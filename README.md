@@ -35,7 +35,7 @@ Requirements: .NET SDK 10.0.400 or newer 10.0.x, Node.js 24.15 or newer 24.x, an
 3. Create your own GitHub App for sign-in (once), in GitHub under **Settings → Developer settings → GitHub Apps → New GitHub App**:
 
    - Homepage URL: `http://localhost:4200`
-   - Callback URL: `http://localhost:4200/api/auth/callback`
+   - Redirect URI (also labelled "Callback URL"): `http://localhost:4200/api/auth/callback`
    - "Request user authorization (OAuth) during installation": off
    - Webhook → Active: off
    - Account permissions → Email addresses: **Read-only**. No repository permissions.
