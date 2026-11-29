@@ -39,25 +39,31 @@ jobs:
     needs: [backend, frontend]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    # One production deploy at a time, in push order; a queued run is not cancelled midway.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
     defaults:
       run:
         working-directory: web
     env:
+      VERCEL_CLI: vercel@65.16.0
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     steps:
       - uses: actions/checkout@v7
-      - name: Deploy API to Render
-        env:
-          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
-      - run: npx vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
-      - run: npx vercel@latest build --prod --token="$VERCEL_TOKEN"
-      - run: npx vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+      - run: npx "$VERCEL_CLI" pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - run: npx "$VERCEL_CLI" build --prod --token="$VERCEL_TOKEN"
+      - run: npx "$VERCEL_CLI" deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+      # Last, so a failed frontend deploy does not leave a newer API behind an older web app.
+      - name: Deploy API to Render
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"

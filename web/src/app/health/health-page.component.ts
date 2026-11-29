@@ -27,7 +27,10 @@ export class HealthPageComponent {
       // SignalR is only worth probing once the backend answers.
       tap((state) => {
         if (state.kind === 'up') {
-          void this.signalR.probe().then((transport) => this.transport.set(transport));
+          void this.signalR
+            .probe()
+            .catch((): SignalRTransport => 'none')
+            .then((transport) => this.transport.set(transport));
         }
       }),
     ),

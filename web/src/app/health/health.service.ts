@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { catchError, map, Observable, of, startWith, switchMap, timer } from 'rxjs';
+import { catchError, map, Observable, of, startWith, switchMap, timeout, timer } from 'rxjs';
 
 export type HealthStatus = 'Healthy' | 'Degraded' | 'Unhealthy';
 
@@ -11,6 +11,8 @@ export type BackendState =
 
 export const MAX_ATTEMPTS = 12;
 const RETRY_DELAY_MS = 5000;
+/** A request that hangs counts as a failed attempt instead of blocking the retries. */
+export const REQUEST_TIMEOUT_MS = 10_000;
 
 @Injectable({ providedIn: 'root' })
 export class HealthService {
@@ -23,6 +25,7 @@ export class HealthService {
 
   private attempt(attempt: number): Observable<BackendState> {
     return this.http.get<unknown>('/health').pipe(
+      timeout(REQUEST_TIMEOUT_MS),
       map((body): BackendState => {
         // A proxy can answer 200 with something that is not the backend.
         if (!isHealthResponse(body)) {

@@ -19,9 +19,26 @@ public class HealthEndpointTests(PostgresApiFactory factory) : IClassFixture<Pos
         var response = await client.GetAsync("/health", TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
-        response.Content.Headers.ContentType?.MediaType.Should().Be("application/json");
+        AssertJson(response);
         var body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         AssertHealth(body, "Healthy");
+    }
+
+    [Fact]
+    public async Task Liveness_returns_200_without_checking_postgres()
+    {
+        await using var unreachable = new WebApplicationFactory<Program>().WithWebHostBuilder(
+            builder => builder.UseSetting("ConnectionStrings:Pulse", UnreachableDatabase));
+        using var client = unreachable.CreateClient();
+
+        var response = await client.GetAsync("/health/live", TestContext.Current.CancellationToken);
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        AssertJson(response);
+        var body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+        using var json = JsonDocument.Parse(body);
+        json.RootElement.GetProperty("status").GetString().Should().Be("Healthy");
+        json.RootElement.GetProperty("checks").EnumerateObject().Should().BeEmpty();
     }
 
     [Fact]
@@ -34,10 +51,18 @@ public class HealthEndpointTests(PostgresApiFactory factory) : IClassFixture<Pos
         var response = await client.GetAsync("/health", TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.ServiceUnavailable);
-        response.Content.Headers.ContentType?.MediaType.Should().Be("application/json");
+        AssertJson(response);
         var body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         AssertHealth(body, "Unhealthy");
         body.Should().NotContain("Exception").And.NotContain("Npgsql");
+    }
+
+    private static void AssertJson(HttpResponseMessage response)
+    {
+        var contentType = response.Content.Headers.ContentType;
+
+        contentType.Should().NotBeNull();
+        contentType!.MediaType.Should().Be("application/json");
     }
 
     private static void AssertHealth(string body, string expected)

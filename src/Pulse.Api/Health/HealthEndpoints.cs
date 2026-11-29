@@ -7,7 +7,12 @@ public static class HealthEndpoints
 {
     public static IEndpointRouteBuilder MapHealthEndpoints(this IEndpointRouteBuilder app)
     {
+        // Readiness: the process and its dependencies. Used by the status page.
         app.MapHealthChecks("/health", new HealthCheckOptions { ResponseWriter = WriteResponseAsync });
+        // Liveness: only the process, so the host does not restart the API when the database is down.
+        app.MapHealthChecks(
+            "/health/live",
+            new HealthCheckOptions { Predicate = _ => false, ResponseWriter = WriteResponseAsync });
         app.MapHub<HealthHub>("/hubs/health");
 
         return app;

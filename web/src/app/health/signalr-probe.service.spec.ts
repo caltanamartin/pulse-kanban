@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpTransportType } from '@microsoft/signalr';
 import { HUB_CONNECTION_FACTORY, SignalRProbe } from './signalr-probe.service';
 
-type Behaviour = 'ok' | 'start fails' | 'ping fails';
+type Behaviour = 'ok' | 'start fails' | 'ping fails' | 'stop fails' | 'create fails';
 
 describe('SignalRProbe', () => {
   let attempted: HttpTransportType[];
@@ -16,9 +16,12 @@ describe('SignalRProbe', () => {
           useValue: (transport: HttpTransportType) => {
             const behaviour = behaviours[transport] ?? 'start fails';
             attempted.push(transport);
+            if (behaviour === 'create fails') throw new Error('bad url');
             return {
               start: async () => {
-                if (behaviour === 'start fails') throw new Error('cannot connect');
+                if (behaviour === 'start fails' || behaviour === 'stop fails') {
+                  throw new Error('cannot connect');
+                }
               },
               invoke: async (method: string) => {
                 calls.push(method);
@@ -27,6 +30,7 @@ describe('SignalRProbe', () => {
               },
               stop: async () => {
                 calls.push('stop');
+                if (behaviour === 'stop fails') throw new Error('stop failed');
               },
             };
           },
@@ -64,6 +68,24 @@ describe('SignalRProbe', () => {
     });
 
     expect(transport).toBe('LongPolling');
+  });
+
+  it('tries the next transport when stopping a failed connection throws', async () => {
+    const transport = await probeWith({
+      [HttpTransportType.WebSockets]: 'stop fails',
+      [HttpTransportType.ServerSentEvents]: 'ok',
+    });
+
+    expect(transport).toBe('ServerSentEvents');
+  });
+
+  it('tries the next transport when creating the connection throws', async () => {
+    const transport = await probeWith({
+      [HttpTransportType.WebSockets]: 'create fails',
+      [HttpTransportType.ServerSentEvents]: 'ok',
+    });
+
+    expect(transport).toBe('ServerSentEvents');
   });
 
   it('returns none when no transport works', async () => {

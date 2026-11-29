@@ -1,7 +1,12 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { BackendState, HealthResponse, HealthService } from './health.service';
+import {
+  BackendState,
+  HealthResponse,
+  HealthService,
+  REQUEST_TIMEOUT_MS,
+} from './health.service';
 
 const healthy: HealthResponse = { status: 'Healthy', checks: { database: 'Healthy' } };
 const unhealthy: HealthResponse = { status: 'Unhealthy', checks: { database: 'Unhealthy' } };
@@ -57,6 +62,21 @@ describe('HealthService', () => {
       { kind: 'waking', attempt: 1 },
       { kind: 'waking', attempt: 2 },
       { kind: 'waking', attempt: 3 },
+    ]);
+  });
+
+  it('treats a request that hangs for 10 s as a failed attempt and retries', () => {
+    const hanging = http.expectOne('/health');
+    vi.advanceTimersByTime(REQUEST_TIMEOUT_MS - 1);
+    expect(hanging.cancelled).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect(hanging.cancelled).toBe(true);
+    vi.advanceTimersByTime(5000);
+    http.expectOne('/health');
+
+    expect(states).toEqual([
+      { kind: 'waking', attempt: 1 },
+      { kind: 'waking', attempt: 2 },
     ]);
   });
 

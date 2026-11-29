@@ -35,15 +35,17 @@ export class SignalRProbe {
   /** Returns the first transport that connects to the health hub and completes a `Ping`. */
   async probe(): Promise<SignalRTransport> {
     for (const [name, transport] of TRANSPORTS) {
-      const connection = this.createConnection(transport);
+      let connection: ProbeConnection | undefined;
       try {
+        connection = this.createConnection(transport);
         await connection.start();
         await connection.invoke('Ping');
         return name;
       } catch {
         // This transport does not get through; try the next one.
       } finally {
-        await connection.stop();
+        // A failing stop must not abort the probe.
+        await connection?.stop().catch(() => undefined);
       }
     }
     return 'none';
